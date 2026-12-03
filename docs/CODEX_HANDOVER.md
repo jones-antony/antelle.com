@@ -8,7 +8,7 @@ Last updated: 2026-07-10
 - The already-live campaign files are included because they were not present on GitHub. This branch includes the campaign hub, four offers, calculator, and checks, plus the owner-approved copy revision. It does not include unrelated local address, Function or deployment changes.
 - Keeps the illustrative GBP 5,000 build cost, removes the public development day rate, distinguishes time returned from cash savings, and removes hypothetical fines from the example. The calculator formula and numeric defaults are unchanged. No case study was added.
 - Verify from `Site/` with `npm.cmd run build` and `npm.cmd run visual:check`, and confirm `dist/dev` is absent.
-- Review only. Nothing here was deployed. Use the existing release workflow separately if publication is later approved.
+- The approved six-file release went live on 2026-12-03 from local production-baseline commit `dce9b80` after the scoped backup. The five campaign pages and calculator script matched their build hashes over HTTPS. The homepage and contact page returned HTTP 200; no contact submission was sent. The GitHub branch contains the matching campaign source, not unrelated local production changes.
 
 ## Current branch
 

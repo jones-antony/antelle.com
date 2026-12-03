@@ -3,6 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { completedProjects as projectEntries, getProjectHref } from '../../../content/projects';
 import { services } from '../../../content/services';
 import { outstandingItems } from '../../../data/outstandingItems';
+import { campaignOffers, campaignOfferPath, type CampaignOfferKey } from '../../../lib/campaign-offers';
 
 type SiteMapNode = {
   title: string;
@@ -42,6 +43,16 @@ const completedServicePaths = new Set([]);
 
 const nodes: SiteMapNode[] = [
   { title: 'Home', href: '/', complete: false },
+  {
+    title: 'Business Improvement Microsite',
+    href: '/business-improvement/',
+    complete: false,
+    children: (Object.keys(campaignOffers) as CampaignOfferKey[]).map((key) => ({
+      title: campaignOffers[key].name,
+      href: campaignOfferPath(key),
+      complete: false
+    }))
+  },
   {
     title: 'Services',
     children: services.map((service) => ({

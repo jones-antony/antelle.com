@@ -1,0 +1,573 @@
+.page.campaign-page main.content {
+  padding-top: 10.25rem;
+}
+
+.campaign {
+  --ink: #183149;
+  --muted: #415b70;
+  --blue: #006ba9;
+  --navy: #123b5b;
+  --line: #d2e4ef;
+  --pale: #f1f8fc;
+  color: var(--ink);
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+
+.campaign-page main.content .campaign .campaign-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(1.75rem, 5vw, 4.5rem);
+  align-items: center;
+  padding: clamp(1rem, 4vw, 3rem) 0 clamp(3rem, 6vw, 5rem);
+}
+
+.campaign .offer-label,
+.campaign .example-label {
+  color: var(--blue);
+  font-family: 'AntelleSans-Bold', Arial, sans-serif;
+  font-size: 1.1rem;
+  margin-bottom: .8rem;
+}
+
+.campaign h1,
+.campaign h2,
+.campaign h3 {
+  font-family: 'AntelleSans-Bold', Arial, sans-serif;
+  line-height: 1.08;
+}
+
+.campaign h1 {
+  font-size: clamp(2.55rem, 5.1vw, 4.4rem);
+  letter-spacing: -.032em;
+  margin: 0 0 1.2rem;
+  max-width: 17ch;
+}
+
+.campaign h2 {
+  font-size: clamp(1.95rem, 3.8vw, 3rem);
+  margin: 0 0 .6rem;
+  letter-spacing: -.02em;
+}
+
+.campaign h3 {
+  color: var(--blue);
+  font-size: 1.35rem;
+  margin: 0 0 .5rem;
+}
+
+.campaign .hero-description {
+  color: var(--muted);
+  font-size: clamp(1.08rem, 2vw, 1.3rem);
+  line-height: 1.43;
+  max-width: 46ch;
+  margin-bottom: 1.3rem;
+}
+
+.campaign .delivery-note {
+  color: var(--muted);
+  line-height: 1.45;
+  max-width: 53ch;
+  margin: 0 0 1.3rem;
+}
+
+.campaign .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .8rem 1.3rem;
+}
+
+.campaign .cta {
+  display: inline-block;
+  margin: 0;
+}
+
+.campaign .secondary-link {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.campaign .example-card {
+  border-radius: 12px;
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 0 16px 36px #173b5a26;
+  padding: clamp(1.4rem, 4vw, 2.6rem);
+  border-top: 5px solid #00baf2;
+}
+
+.campaign .example-label {
+  color: #bdeaff;
+}
+
+.campaign .example-number {
+  display: block;
+  font-size: clamp(3.6rem, 6.5vw, 5.5rem);
+  letter-spacing: -.035em;
+  line-height: .96;
+}
+
+.campaign .example-caption {
+  font-size: 1.28rem;
+  margin: .45rem 0 .9rem;
+  line-height: 1.22;
+}
+
+.campaign .example-assumptions,
+.campaign .example-value span {
+  color: #d8edf9;
+  margin: 0;
+}
+
+.campaign .example-value {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .8rem;
+  align-items: center;
+  border-top: 1px solid #ffffff43;
+  padding-top: .95rem;
+  margin-top: 1.1rem;
+  line-height: 1.2;
+}
+
+.campaign .example-value strong {
+  font-size: clamp(1.75rem, 3vw, 2.65rem);
+}
+
+.campaign-page main.content .campaign .example-risk-link {
+  display: inline-block;
+  color: #bdeaff;
+  margin-top: 1rem;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.campaign-page main.content .campaign .campaign-section {
+  padding-top: 0;
+  margin-bottom: clamp(2.8rem, 6vw, 5.4rem);
+}
+
+.campaign .section-intro {
+  max-width: 65ch;
+  margin-bottom: 1.25rem;
+}
+
+.campaign .section-intro p,
+.campaign .workflow-step p,
+.campaign .assessment-grid p {
+  color: var(--muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.campaign .section-intro p + p,
+.campaign .assessment-grid p + p {
+  margin-top: .65rem;
+}
+
+.campaign .workflow,
+.campaign .roi-inputs,
+.campaign .roi-cost-inputs,
+.campaign .roi-panel,
+.campaign .assessment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.campaign .workflow-step {
+  border: 1px solid var(--line);
+  border-top: 4px solid #00a1da;
+  border-radius: 8px;
+  background: #fff;
+  padding: 1.2rem;
+}
+
+.campaign .workflow-note,
+.campaign .roi-note {
+  color: var(--muted);
+  margin: .85rem 0 0;
+  line-height: 1.45;
+}
+
+.campaign-page main.content .campaign .roi-section {
+  scroll-margin-top: 7.5rem;
+  background: var(--pale);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: clamp(1.15rem, 4vw, 2.5rem);
+}
+
+.campaign .roi-panel {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.campaign .roi-cost-inputs,
+.campaign .assessment-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.campaign .roi-panel label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: .25rem;
+  color: var(--ink);
+  font-family: 'AntelleSans-Bold', Arial, sans-serif;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.campaign .roi-panel input,
+.campaign .roi-offer-choice select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: .4rem .55rem;
+  border-radius: 5px;
+  border: 1px solid #779bb1;
+  background: #fff;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.campaign :is(a, input, select):focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.campaign .roi-costs {
+  border: 0;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+
+.campaign .roi-costs legend {
+  font-size: 1rem;
+  font-family: 'AntelleSans-Bold', Arial, sans-serif;
+  margin-bottom: .55rem;
+}
+
+.campaign .roi-costs p {
+  font-size: .88rem;
+  color: var(--muted);
+  margin: .45rem 0 0;
+}
+
+.campaign .roi-results {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+}
+
+.campaign .roi-results dl,
+.campaign .roi-results p {
+  margin: 0;
+}
+
+.campaign .roi-results dl > div {
+  padding: .35rem 0 .55rem;
+}
+
+.campaign .roi-results dt {
+  color: var(--muted);
+  font-weight: normal;
+}
+
+.campaign .roi-results dd {
+  color: var(--navy);
+  font-family: 'AntelleSans-Bold', Arial, sans-serif;
+  font-size: 2rem;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+.campaign .roi-results p {
+  border-top: 1px solid var(--line);
+  padding-top: .65rem;
+  overflow-wrap: anywhere;
+}
+
+.campaign-page main.content .campaign .assessment-section {
+  margin-bottom: 0;
+}
+
+.campaign .assessment-grid {
+  gap: 1.25rem 2rem;
+  margin-bottom: 1.25rem;
+}
+
+.campaign-page main.content .campaign .offers-section {
+  scroll-margin-top: 9.25rem;
+  border-radius: 16px;
+  padding: clamp(1.1rem, 4vw, 3rem);
+  background: linear-gradient(145deg, var(--navy), #0b2943);
+}
+
+.campaign-page main.content .campaign .offers-section h2 {
+  color: #fff;
+  font-family: 'AntelleSans-Bold', Arial, sans-serif;
+  font-size: clamp(1.85rem, 4vw, 3rem);
+}
+
+.campaign-page main.content .campaign .offer-assumptions {
+  max-width: 76ch;
+  margin: 0;
+  color: #d8edf9;
+  line-height: 1.45;
+}
+
+.offer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.9rem, 2vw, 1.3rem);
+  margin-top: clamp(1.15rem, 3vw, 1.7rem);
+}
+
+.campaign .offer-card {
+  --offer-accent: #006286;
+  --offer-rule: #00a9e0;
+  --offer-tint: #e2f4fc;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .65rem;
+  padding: clamp(.9rem, 2.7vw, 1.6rem);
+  border-top: 4px solid var(--offer-rule);
+  border-radius: 9px;
+  background: #fff;
+  text-decoration: none;
+}
+
+.campaign .offer-card-integration {
+  --offer-accent: #11615c;
+  --offer-rule: #39b6a6;
+  --offer-tint: #e1f4ef;
+}
+
+.campaign .offer-card-website {
+  --offer-accent: #4a4592;
+  --offer-rule: #8f8be2;
+  --offer-tint: #eeecfd;
+}
+
+.campaign .offer-card-reporting {
+  --offer-accent: #304c8b;
+  --offer-rule: #779ce5;
+  --offer-tint: #e8effc;
+}
+
+.campaign .offer-card:focus-visible {
+  outline: 3px solid #8ae5ff;
+  outline-offset: 3px;
+}
+
+.campaign .offer-card:hover {
+  background: var(--offer-tint);
+}
+
+.campaign .offer-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  align-self: stretch;
+  gap: .7rem;
+  margin-bottom: .2rem;
+}
+
+.campaign .offer-card-roi {
+  display: grid;
+  gap: .12rem;
+  color: var(--offer-accent);
+  text-align: right;
+  font-size: .85rem;
+  line-height: 1.2;
+}
+
+.campaign .offer-card-roi strong {
+  font-family: 'AntelleSans-Bold', Arial, sans-serif;
+  font-size: clamp(1.5rem, 3vw, 1.85rem);
+  line-height: 1;
+}
+
+.campaign .offer-card-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 3.15rem;
+  height: 3.15rem;
+  border-radius: 10px;
+  background: var(--offer-accent);
+}
+
+.campaign .offer-card-icon img {
+  display: block;
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}
+
+.campaign-page main.content .campaign .offer-card h3 {
+  color: var(--ink);
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  line-height: 1.12;
+  margin: 0;
+}
+
+.campaign .offer-card p {
+  color: var(--muted);
+  font-family: 'AntelleSans-Regular', Arial, sans-serif;
+  line-height: 1.45;
+  margin: 0 0 .35rem;
+}
+
+.campaign .offer-card-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  align-self: stretch;
+  gap: .6rem;
+  margin-top: auto;
+  padding-top: .75rem;
+  border-top: 1px solid var(--line);
+  color: var(--offer-accent);
+  font-family: 'AntelleSans-Bold', Arial, sans-serif;
+  line-height: 1.25;
+}
+
+.campaign .offer-card:is(:hover, :focus-visible) .offer-card-action {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.campaign .offer-card-arrow {
+  display: grid;
+  place-items: center;
+  flex: 0 0 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--offer-tint);
+  font: 1.05rem/1 Arial, sans-serif;
+}
+
+.campaign .other-improvements {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: clamp(1.3rem, 3vw, 2rem);
+  padding-top: clamp(1.15rem, 3vw, 1.6rem);
+  border-top: 1px solid #ffffff4d;
+}
+
+.campaign-page main.content .campaign .other-improvements :is(h3, p) {
+  color: #fff;
+  margin: 0;
+}
+
+.campaign-page main.content .campaign .other-improvements p {
+  margin-top: .4rem;
+  color: #d8edf9;
+}
+
+.campaign .other-improvements .cta {
+  flex-shrink: 0;
+}
+
+.campaign-page main.content .campaign .hub-example :is(h2, p, a) {
+  color: #fff;
+}
+
+.campaign-page main.content .campaign .hub-example h2 {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  margin: 0 0 .7rem;
+}
+
+.campaign .hub-example a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.campaign .roi-offer-choice {
+  max-width: 32rem;
+  margin: 0 0 1.25rem;
+}
+
+.campaign .roi-offer-choice label {
+  font-family: 'AntelleSans-Bold', Arial, sans-serif;
+}
+
+.campaign .roi-offer-choice p {
+  color: var(--muted);
+  font-size: .88rem;
+  margin: .4rem 0 0;
+}
+
+.campaign .roi-cost-inputs .roi-first-year-field {
+  grid-column: 1 / -1;
+}
+
+.campaign .roi-risk {
+  background: var(--navy);
+  border-left: 4px solid #00baf2;
+  border-radius: 8px;
+  padding: 1rem clamp(1rem, 3vw, 1.5rem);
+  margin: 0 0 1.35rem;
+  scroll-margin-top: 7.5rem;
+}
+
+.campaign-page main.content .campaign .roi-risk :is(h3, p) {
+  color: #fff;
+}
+
+.campaign-page main.content .campaign .roi-risk .offer-label {
+  color: #bdeaff;
+  font-size: .95rem;
+  margin-bottom: .35rem;
+}
+
+.campaign .roi-risk p {
+  margin: 0 0 .45rem;
+}
+
+.campaign .roi-risk p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 991px) {
+  .page.campaign-page main.content {
+    padding-top: 5.75rem;
+  }
+
+  .campaign-page main.content .campaign .offers-section {
+    scroll-margin-top: 8.75rem;
+  }
+
+  .campaign-page main.content .campaign .campaign-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .offer-grid,
+  .campaign .workflow,
+  .campaign .roi-panel,
+  .campaign .assessment-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .campaign .other-improvements {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 430px) {
+  .campaign .roi-inputs,
+  .campaign .roi-cost-inputs,
+  .campaign .example-value {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

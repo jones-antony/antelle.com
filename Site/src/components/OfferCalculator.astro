@@ -1,0 +1,184 @@
+---
+import {
+  campaignOffers, campaignRoiExample, type CampaignOfferKey, formatMoney, formatNumber, monthlyHours, estimateReturn
+} from '../lib/campaign-offers';
+
+interface Props {
+  offerKey: CampaignOfferKey;
+  allowSelect?: boolean;
+}
+
+const { offerKey, allowSelect = false } = Astro.props;
+const offer = campaignOffers[offerKey];
+const example = offer.roi;
+const hours = monthlyHours(example.volume, example.minutes);
+const { staffRate, sprintCost } = campaignRoiExample;
+const exampleReturn = estimateReturn(hours * staffRate, sprintCost);
+---
+
+<section class="campaign-section roi-section" id="return" aria-labelledby="return-title" data-initial-offer={offerKey}>
+  <div class="section-intro">
+    <h2 id="return-title">Estimate the return</h2>
+    <p>Each example shows a control you can test and an estimate of the financial return. Use your own figures to see how first-year ROI and payback change.</p>
+  </div>
+  {allowSelect && (
+    <div class="roi-offer-choice">
+      <label for="roi-offer">Choose the improvement to estimate</label>
+      <select id="roi-offer">
+        {Object.entries(campaignOffers).map(([key, item]) => <option value={key} selected={key === offerKey}>{item.name}</option>)}
+      </select>
+      <p>Changing the offer loads a fresh example.</p>
+    </div>
+  )}
+
+  <aside class="roi-risk" id="risk-and-controls" aria-labelledby="roi-risk-title" aria-live="polite" aria-atomic="true">
+    <p class="offer-label">Risk and control outcome</p>
+    <h3 id="roi-risk-title">{offer.risk.title}</h3>
+    <p><strong>What’s at stake.</strong> <span id="roi-risk-impact">{offer.risk.impact}</span></p>
+    <p><strong>What changes.</strong> <span id="roi-risk-outcome">{offer.risk.outcome}</span></p>
+    <p><strong>How we’d verify it.</strong> <span id="roi-risk-check">{offer.risk.verify}</span></p>
+  </aside>
+
+  <div class="roi-panel">
+    <form id="roi-calculator" aria-label={allowSelect ? 'Offer ROI calculator' : `${offer.name} ROI calculator`}>
+      <div class="roi-inputs">
+        <label for="roi-volume">
+          <span id="roi-volume-label">{example.volumeLabel}</span>
+          <input id="roi-volume" name="volume" type="number" min="0" step="1" value={example.volume} required />
+        </label>
+        <label for="roi-minutes">
+          <span id="roi-minutes-label">Minutes saved per {example.unit}</span>
+          <input id="roi-minutes" name="minutes" type="number" min="0" step="any" value={example.minutes} required />
+        </label>
+        <label for="roi-rate">
+          Staff cost per hour (£)
+          <input id="roi-rate" name="rate" type="number" min="0" step="any" value={staffRate} required />
+        </label>
+      </div>
+      <fieldset class="roi-costs">
+        <legend>Costs and savings</legend>
+        <div class="roi-cost-inputs">
+          <label for="roi-build">
+            One-off build cost (£)
+            <input id="roi-build" name="build" type="number" min="0" step="any" value={sprintCost} aria-describedby="roi-cost-help" />
+          </label>
+          <label for="roi-avoid">
+            Monthly costs avoided (£), optional
+            <input id="roi-avoid" name="avoid" type="number" min="0" step="any" />
+          </label>
+          <label class="roi-first-year-field" for="roi-first-year-savings">
+            Annual or one-off savings (£), optional
+            <input id="roi-first-year-savings" name="first-year-savings" type="number" min="0" step="any" aria-describedby="roi-first-year-help" />
+          </label>
+        </div>
+        <p id="roi-first-year-help">Enter an identifiable cost you expect to avoid in the first year, such as a licence fee you will no longer pay. Enter each saving only once.</p>
+        <p id="roi-cost-help">The illustrative build cost is {formatMoney(sprintCost)}. We agree a fixed price for the scope and discuss any ongoing costs, such as AI subscriptions or API charges, during scoping.</p>
+      </fieldset>
+    </form>
+
+    <div id="roi-results" class="roi-results" aria-live="polite" aria-atomic="true">
+      <dl>
+        <div>
+          <dt>Estimated first-year ROI</dt>
+          <dd id="roi-percentage">{exampleReturn.roi}</dd>
+        </div>
+        <div>
+          <dt>Staff time back per month</dt>
+          <dd id="roi-hours">{formatNumber(hours)} hours</dd>
+        </div>
+        <div>
+          <dt>Annual staff time value</dt>
+          <dd id="roi-value">{formatMoney(hours * staffRate * 12)}</dd>
+        </div>
+        <div id="roi-avoid-row" hidden>
+          <dt>First-year costs avoided</dt>
+          <dd id="roi-avoid-value">£0</dd>
+        </div>
+      </dl>
+      <p id="roi-cost-result">{exampleReturn.details}</p>
+    </div>
+  </div>
+  <p class="roi-note">Staff time returned represents capacity, not a cash saving unless it reduces actual spending. The model assumes steady volumes over 12 months. Payback uses recurring monthly value, including the value of staff time. Annual or one-off savings count once in first-year ROI.</p>
+</section>
+
+<script>
+  import { campaignOffers, campaignRoiExample, type CampaignOfferKey, formatMoney, formatNumber, monthlyHours, estimateReturn } from '../lib/campaign-offers';
+
+  const calculator = document.querySelector<HTMLFormElement>('#roi-calculator')!;
+  const selector = document.querySelector<HTMLSelectElement>('#roi-offer');
+  const node = (id: string) => document.getElementById(id)!;
+  const field = (name: string) => calculator.elements.namedItem(name) as HTMLInputElement;
+  const volume = field('volume');
+  const minutes = field('minutes');
+  const rate = field('rate');
+  const build = field('build');
+  const avoid = field('avoid');
+  const firstYearSavings = field('first-year-savings');
+
+  function show(id: string, text: string) {
+    node(id).textContent = text;
+  }
+
+  function updateResults() {
+    const hours = monthlyHours(volume.valueAsNumber, minutes.valueAsNumber);
+    const monthlyStaffValue = hours * rate.valueAsNumber;
+    const annualStaffValue = monthlyStaffValue * 12;
+    const monthlyAvoided = avoid.value ? avoid.valueAsNumber : 0;
+    const additionalSavings = firstYearSavings.value ? firstYearSavings.valueAsNumber : 0;
+    const firstYearAvoided = monthlyAvoided * 12 + additionalSavings;
+    node('roi-avoid-row').hidden = true;
+    show('roi-percentage', '—');
+
+    if (![volume, minutes, rate].every((input) => input.validity.valid) || !Number.isFinite(annualStaffValue)) {
+      show('roi-hours', '—');
+      show('roi-value', '—');
+      show('roi-cost-result', 'Enter a valid non-negative number in each of the first three fields.');
+      return;
+    }
+
+    show('roi-hours', formatNumber(hours) + (hours === 1 ? ' hour' : ' hours'));
+    show('roi-value', formatMoney(annualStaffValue));
+    if (![avoid, firstYearSavings].every((input) => input.validity.valid) || !Number.isFinite(firstYearAvoided)) {
+      show('roi-cost-result', 'Enter a valid non-negative amount for costs avoided.');
+      return;
+    }
+    node('roi-avoid-row').hidden = firstYearAvoided === 0;
+    show('roi-avoid-value', formatMoney(firstYearAvoided));
+
+    if (!build.value) {
+      show('roi-cost-result', 'Enter a build cost to see first-year net value, ROI and estimated payback.');
+      return;
+    }
+
+    if (!build.validity.valid) {
+      show('roi-cost-result', 'Enter a valid non-negative build cost.');
+      return;
+    }
+
+    const estimate = estimateReturn(monthlyStaffValue + monthlyAvoided, build.valueAsNumber, additionalSavings);
+    show('roi-percentage', estimate.roi);
+    show('roi-cost-result', estimate.details);
+  }
+
+  selector?.addEventListener('change', () => {
+    const offer = campaignOffers[selector.value as CampaignOfferKey];
+    const example = offer.roi;
+    show('roi-volume-label', example.volumeLabel);
+    show('roi-minutes-label', `Minutes saved per ${example.unit}`);
+    show('roi-risk-title', offer.risk.title);
+    show('roi-risk-impact', offer.risk.impact);
+    show('roi-risk-outcome', offer.risk.outcome);
+    show('roi-risk-check', offer.risk.verify);
+    volume.value = String(example.volume);
+    minutes.value = String(example.minutes);
+    rate.value = String(campaignRoiExample.staffRate);
+    build.value = String(campaignRoiExample.sprintCost);
+    avoid.value = '';
+    firstYearSavings.value = '';
+    updateResults();
+  });
+
+  calculator.addEventListener('submit', (event) => event.preventDefault());
+  calculator.addEventListener('input', updateResults);
+  updateResults();
+</script>

@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OfferCalculator from './OfferCalculator.astro';
+import delivery from '../content/campaign-delivery.json';
+import { campaignOffers, campaignOfferPath, campaignRoiExample, formatMoney, formatNumber, monthlyHours, type CampaignOfferKey } from '../lib/campaign-offers';
+import '../styles/campaign.css';
+
+interface Props {
+  offerKey: CampaignOfferKey;
+}
+
+const { offerKey } = Astro.props;
+const offer = campaignOffers[offerKey];
+const example = offer.roi;
+const hours = monthlyHours(example.volume, example.minutes);
+const staffRate = campaignRoiExample.staffRate;
+const canonicalUrl = `https://www.antelle.com${campaignOfferPath(offerKey)}`;
+---
+
+<BaseLayout title={`${offer.name} | Antelle IT Ltd`} description={offer.description} pageClass="services campaign-page" canonicalUrl={canonicalUrl}>
+  <div class="container campaign">
+    <section class="campaign-hero" aria-labelledby="campaign-title">
+      <div>
+        <p class="offer-label">{offer.name}</p>
+        <h1 id="campaign-title">{offer.headline}</h1>
+        <p class="hero-description">{offer.description}</p>
+        <p class="delivery-note">{delivery.aiDelivery}</p>
+        <div class="hero-actions">
+          <a class="cta cta-large" href="/contact/">Discuss a free assessment</a>
+          <a class="secondary-link" href="#return">Estimate the return</a>
+        </div>
+      </div>
+
+      <aside class="example-card" aria-label="Illustrative return on investment">
+        <p class="example-label">Illustrative example</p>
+        <strong class="example-number">{formatNumber(hours)} hours</strong>
+        <p class="example-caption">of staff time back each month</p>
+        <p class="example-assumptions">{example.volume} {example.plural} a month &times; {example.minutes} minutes saved per {example.unit}</p>
+        <div class="example-value">
+          <strong>{formatMoney(hours * staffRate * 12)}</strong>
+          <span>annual staff time value at £{staffRate}/hour, before costs</span>
+        </div>
+        <a class="example-risk-link" href="#risk-and-controls">{offer.risk.title}</a>
+      </aside>
+    </section>
+
+    <section class="campaign-section" aria-labelledby="workflow-title">
+      <div class="section-intro">
+        <h2 id="workflow-title">What the work covers</h2>
+        <p>{offer.scope}</p>
+        {offerKey === 'website' && <p>{delivery.websitePublishingTools}</p>}
+      </div>
+      <div class="workflow">
+        {offer.steps.map((step) => (
+          <article class="workflow-step">
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <OfferCalculator {offerKey} />
+
+    <section class="campaign-section assessment-section" aria-labelledby="assessment-title">
+      <div class="section-intro">
+        <h2 id="assessment-title">Start with a free one-day assessment</h2>
+        <p>{offer.experience}</p>
+        <p>{delivery.sectorExperience}</p>
+        <p>{delivery.otherProblems}</p>
+      </div>
+      <div class="assessment-grid">
+        <article>
+          <h3>Work through a real example</h3>
+          <p>After a short fit call, we spend a day with your team at no charge. We email a one-page findings brief with practical options, an estimate of the value and the controls we would check. There’s no obligation to proceed.</p>
+        </article>
+        <article>
+          <h3>Build a focused improvement</h3>
+          <p>If you want to proceed and the scope is clear, we quote a fixed price for a focused two-week sprint, with 14 days of support from go-live.</p>
+          <p>{delivery.aiRunningCosts}</p>
+        </article>
+      </div>
+      <div class="hero-actions">
+        <a class="cta cta-large" href="/contact/">Discuss a free assessment</a>
+        <a class="secondary-link" href="/business-improvement/">See all four offers</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

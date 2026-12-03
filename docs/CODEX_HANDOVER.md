@@ -2,6 +2,14 @@
 
 Last updated: 2026-07-10
 
+## Business Improvement review branch (2026-12-03)
+
+- Review branch: `review/business-improvement-copy`, based on GitHub `master` at `609c58a`.
+- The already-live campaign files are included because they were not present on GitHub. This branch includes the campaign hub, four offers, calculator, and checks, plus the owner-approved copy revision. It does not include unrelated local address, Function or deployment changes.
+- Keeps the illustrative GBP 5,000 build cost, removes the public development day rate, distinguishes time returned from cash savings, and removes hypothetical fines from the example. The calculator formula and numeric defaults are unchanged. No case study was added.
+- Verify from `Site/` with `npm.cmd run build` and `npm.cmd run visual:check`, and confirm `dist/dev` is absent.
+- Review only. Nothing here was deployed. Use the existing release workflow separately if publication is later approved.
+
 ## Current branch
 
 - Branch: `recovery/production-baseline-tooling`

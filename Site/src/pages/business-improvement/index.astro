@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import OfferCalculator from '../../components/OfferCalculator.astro';
+import delivery from '../../content/campaign-delivery.json';
+import { campaignOffers, campaignOfferPath, campaignRoiExample, estimateReturn, formatMoney, monthlyHours, type CampaignOfferKey } from '../../lib/campaign-offers';
+import '../../styles/campaign.css';
+
+const offerKeys = Object.keys(campaignOffers) as CampaignOfferKey[];
+const { staffRate, sprintCost } = campaignRoiExample;
+const offerCards = {
+  onboarding: { icon: 'icon-dynamics-crm.svg', action: 'Explore onboarding' },
+  integration: { icon: 'icon-power-platform.svg', action: 'Explore systems integration' },
+  website: { icon: 'icon-web-development.svg', action: 'Explore website modernisation' },
+  reporting: { icon: 'icon-business-intelligence.svg', action: 'Explore operational reporting' },
+} satisfies Record<CampaignOfferKey, { icon: string; action: string }>;
+---
+
+<BaseLayout
+  title="Practical business improvements | Antelle IT Ltd"
+  description="Four focused ways to reduce manual work, improve controls and get more from your existing systems. Start with a free one-day assessment in the Isle of Man."
+  pageClass="services campaign-page"
+  canonicalUrl="https://www.antelle.com/business-improvement/"
+>
+  <div class="container campaign">
+    <section class="campaign-hero" aria-labelledby="campaign-title">
+      <div>
+        <h1 id="campaign-title">Practical software improvements for Isle of Man businesses</h1>
+        <p class="hero-description">Save staff time and reduce the risk of costly mistakes. Start with one practical improvement and agree how you’ll measure the result.</p>
+        <p class="delivery-note">{delivery.aiDelivery}</p>
+        <div class="hero-actions">
+          <a class="cta cta-large" href="#offers">Explore the examples</a>
+          <a class="secondary-link" href="#return">Estimate the return</a>
+        </div>
+      </div>
+      <aside class="example-card hub-example" aria-label="How to get started">
+        <p class="example-label">Free one-day assessment</p>
+        <h2>Work through one real process</h2>
+        <p>We look at where staff time goes, what could go wrong and which changes would make a difference. You get a one-page findings brief by email, with no obligation to proceed.</p>
+        <a href="/contact/">Discuss an assessment</a>
+      </aside>
+    </section>
+
+    <section class="campaign-section offers-section" id="offers" aria-labelledby="offers-title">
+      <h2 id="offers-title">Four practical starting points</h2>
+      <p class="offer-assumptions">First-year ROI examples use a one-off {formatMoney(sprintCost)} build and staff time valued at {formatMoney(staffRate)} an hour.</p>
+      <div class="offer-grid">
+        {offerKeys.map((key) => {
+          const offer = campaignOffers[key];
+          const monthlyValue = monthlyHours(offer.roi.volume, offer.roi.minutes) * staffRate;
+          const { roi } = estimateReturn(monthlyValue, sprintCost);
+          return (
+            <a
+              class={`offer-card offer-card-${key}`}
+              href={campaignOfferPath(key)}
+              aria-labelledby={`offer-title-${key}`}
+              aria-describedby={`offer-summary-${key} offer-roi-${key}`}
+            >
+              <div class="offer-card-header">
+                <span class="offer-card-icon">
+                  <img src={`/assets/svg/graphics/${offerCards[key].icon}`} alt="" width="25" height="25" />
+                </span>
+                <span class="offer-card-roi" id={`offer-roi-${key}`}>
+                  <strong>{roi}</strong>
+                  <span>Illustrative first-year ROI</span>
+                </span>
+              </div>
+              <h3 id={`offer-title-${key}`}>{offer.name}</h3>
+              <p id={`offer-summary-${key}`}>{offer.summary}</p>
+              <span class="offer-card-action" aria-hidden="true">
+                {offerCards[key].action}
+                <span class="offer-card-arrow">→</span>
+              </span>
+            </a>
+          );
+        })}
+      </div>
+      <div class="other-improvements">
+        <div>
+          <h3>Have a different business problem in mind?</h3>
+          <p>{delivery.sectorExperience}</p>
+          <p>{delivery.otherProblems}</p>
+        </div>
+        <a class="cta" href="/contact/">Discuss your challenge</a>
+      </div>
+    </section>
+
+    <OfferCalculator offerKey="onboarding" allowSelect />
+
+    <section class="campaign-section assessment-section" aria-labelledby="assessment-title">
+      <h2 id="assessment-title">From assessment to a focused sprint</h2>
+      <div class="section-intro">
+        <p>If you want to proceed and the scope is clear, we quote a fixed price for a two-week sprint. The work includes 14 days of support from go-live.</p>
+        <p>{delivery.aiRunningCosts}</p>
+      </div>
+      <a class="cta cta-large" href="/contact/">Discuss a free assessment</a>
+    </section>
+  </div>
+</BaseLayout>

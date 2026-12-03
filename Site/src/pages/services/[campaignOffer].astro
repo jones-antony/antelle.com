@@ -1,0 +1,16 @@
+---
+import CampaignOffer from '../../components/CampaignOffer.astro';
+import { campaignOffers, type CampaignOfferKey } from '../../lib/campaign-offers';
+
+export function getStaticPaths() {
+  const keys = Object.keys(campaignOffers) as CampaignOfferKey[];
+  return keys.filter((key) => key !== 'onboarding').map((offerKey) => ({
+    params: { campaignOffer: campaignOffers[offerKey].slug },
+    props: { offerKey }
+  }));
+}
+
+const { offerKey } = Astro.props;
+---
+
+<CampaignOffer {offerKey} />

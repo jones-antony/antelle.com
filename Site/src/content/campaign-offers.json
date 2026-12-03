@@ -1,0 +1,90 @@
+{
+  "onboarding": {
+    "slug": "onboarding-automation",
+    "name": "Client onboarding automation",
+    "headline": "Give your team time back on client onboarding",
+    "description": "Prepare packs from information you already hold, check returned forms and transfer reviewed data into your existing back office.",
+    "summary": "Generate client packs, flag incomplete returns and send approved details to your back office.",
+    "scope": "Start with one repeatable pack type, one return channel and one back-office system.",
+    "steps": [
+      { "title": "Prepare the pack", "text": "Generate a standard pack from information you already hold and give it a reference that ties it to the right case." },
+      { "title": "Review the return", "text": "Read agreed fields from electronically completed forms and flag missing or ambiguous answers for staff review." },
+      { "title": "Update the record", "text": "Transfer approved fields to the right back-office record and keep the returned documents linked to it." }
+    ],
+    "experience": "We’ve delivered onboarding projects covering client intake, document packs, risk assessment workflows, screening and periodic reviews.",
+    "risk": {
+      "title": "Fewer missed answers and clearer evidence",
+      "outcome": "Flag missing declarations and link staff-approved data to its source. Your existing screening, risk assessment and sign-off stay in place.",
+      "impact": "Missing due diligence evidence can lead to extra file reviews and remediation work.",
+      "verify": "Test an incomplete return and check that the reviewer can trace the saved fields to the original pack."
+    },
+    "roi": { "volumeLabel": "Packs per month", "unit": "pack", "plural": "packs", "volume": 50, "minutes": 30 },
+    "fileStem": "antelle-onboarding"
+  },
+  "integration": {
+    "slug": "systems-automation-integration",
+    "name": "Systems automation and integration",
+    "headline": "Stop re-entering information between systems",
+    "description": "Automate one recurring transfer between systems your team already uses. Give staff a way to see failures and resolve them.",
+    "summary": "Move data automatically between the systems you already use and see which transfers need attention.",
+    "scope": "Start with one workflow, one source and one destination, using interfaces we can test before quoting.",
+    "steps": [
+      { "title": "Map the handoff", "text": "Agree which records and fields should move, when they should move and who owns exceptions." },
+      { "title": "Connect the systems", "text": "Transfer the agreed data on a schedule or after an event, using a supported interface." },
+      { "title": "Show what needs attention", "text": "Give staff a clear record of the transfer and a way to review failures or retry agreed cases." }
+    ],
+    "experience": "Antelle has delivered integrations between business systems, data sources and operational workflows.",
+    "risk": {
+      "title": "Fewer silent failures and duplicate records",
+      "outcome": "Make transfer failures visible and give staff a way to trace what happened to a record.",
+      "impact": "A missed transfer can trigger rework or delay an important payment, reconciliation or filing.",
+      "verify": "Test a successful transfer, a failure and a repeated run. Confirm that staff can resolve the failure and a retry avoids duplicates."
+    },
+    "roi": { "volumeLabel": "Transfers per month", "unit": "transfer", "plural": "transfers", "volume": 180, "minutes": 10 },
+    "fileStem": "antelle-systems-integration"
+  },
+  "website": {
+    "slug": "website-modernisation",
+    "name": "Website modernisation with agentic AI",
+    "headline": "Own your website and update it with agentic AI",
+    "description": "Move a suitable CMS-backed website to a static site your team owns. Request changes using agentic AI, review a preview and approve what goes live.",
+    "summary": "Move to a static site your team owns and can update with its choice of agentic AI tools.",
+    "scope": "Start with a representative section or a small site with a clear scope. Agree what moves, which URLs need preserving and how your team will publish.",
+    "steps": [
+      { "title": "Migrate the site", "text": "Build a portable static site, for example with Astro. Preserve agreed URLs and review redirects, search and contact needs." },
+      { "title": "Preview and publish", "text": "Request changes in plain English with your chosen AI tool. Review a preview and approve publication from the repository you own." },
+      { "title": "Hand over control", "text": "We hand over the source and release guide. Agree who can publish, how to roll back and whether to use cloud or local AI." }
+    ],
+    "experience": "Antelle moved its own Umbraco-backed site to Astro. Static output can be hosted on IIS or Apache. A separate endpoint handles contact submissions, and public search can be built with the site.",
+    "risk": {
+      "title": "Reduced public attack surface",
+      "outcome": "Retire the public CMS and the login, admin routes and APIs it exposed. Keep the contact form on a controlled submission endpoint and approve site changes before publishing.",
+      "impact": "A website security incident can bring downtime, investigation and recovery costs.",
+      "verify": "Compare public endpoints before and after cutover, verify the retired routes and check the retained contact handler and publishing approvals."
+    },
+    "roi": { "volumeLabel": "Website updates per month", "unit": "update", "plural": "updates", "volume": 20, "minutes": 60 },
+    "fileStem": "antelle-website-modernisation"
+  },
+  "reporting": {
+    "slug": "operational-reporting",
+    "name": "Operational reporting and exception dashboards",
+    "headline": "See what needs attention without rebuilding the report",
+    "description": "Replace one manually assembled report with a reliable view of performance and exceptions. Give each issue a clear next action.",
+    "summary": "See which issues need action without rebuilding the same spreadsheet report.",
+    "scope": "Start with one recurring report, agreed data sources and a team able to accept the results.",
+    "steps": [
+      { "title": "Agree the measures", "text": "Choose one regular report, agree how each measure is calculated and identify which exceptions should be visible." },
+      { "title": "Bring the data together", "text": "Build the view from agreed sources and show when the data was refreshed." },
+      { "title": "Make exceptions actionable", "text": "Show the items that need attention, identify who should act and keep enough detail to follow them up." }
+    ],
+    "experience": "Antelle has delivered reporting, data integration and dashboards for operational teams.",
+    "risk": {
+      "title": "Fewer exceptions picked up late",
+      "outcome": "Make exceptions and data freshness visible so staff can see what needs attention and who owns it.",
+      "impact": "Late exceptions can lead to missed reporting deadlines and costly corrective work.",
+      "verify": "Reconcile the dashboard against a reference report and test that a known exception is flagged for the right team."
+    },
+    "roi": { "volumeLabel": "Reports per month", "unit": "report", "plural": "reports", "volume": 16, "minutes": 90 },
+    "fileStem": "antelle-operational-reporting"
+  }
+}
